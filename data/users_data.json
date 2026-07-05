@@ -16,14 +16,14 @@
   "65a093ba8b86d5ac39cfdbed": {
     "username": "lopns_",
     "joined_at": "2026-07-05T09:12:05.628063",
-    "last_seen": "2026-07-05T09:38:47.617178",
+    "last_seen": "2026-07-05T11:27:25.602215",
     "user_type": "room_owner",
     "is_active": true
   },
   "65402b9fffc87c0146e3dcb3": {
     "username": "HR_LY",
     "joined_at": "2026-07-05T09:23:03.162761",
-    "last_seen": "2026-07-05T10:20:17.598510",
+    "last_seen": "2026-07-05T11:27:04.572433",
     "user_type": "bot_developer",
     "is_active": true
   },
@@ -32,6 +32,41 @@
     "joined_at": "2026-07-05T10:24:35.652207",
     "last_seen": "2026-07-05T10:24:35.652207",
     "user_type": "visitor",
+    "is_active": true
+  },
+  "69a9f708f73eea5070f7a671": {
+    "username": "4.SO",
+    "joined_at": "2026-07-05T11:25:29.140113",
+    "last_seen": "2026-07-05T11:27:38.629112",
+    "user_type": "moderator",
+    "is_active": true
+  },
+  "6a45961aec48379f05591a4e": {
+    "username": "K.A.7.A",
+    "joined_at": "2026-07-05T11:29:39.611049",
+    "last_seen": "2026-07-05T11:29:39.611049",
+    "user_type": "visitor",
+    "is_active": true
+  },
+  "6a0237a2d5a2987e43bfa942": {
+    "username": "qmr24",
+    "joined_at": "2026-07-05T11:30:08.649364",
+    "last_seen": "2026-07-05T11:36:34.056753",
+    "user_type": "visitor",
+    "is_active": true
+  },
+  "6795f4d05fa6223f65ee4c36": {
+    "username": "B___o___s___s___y",
+    "joined_at": "2026-07-05T11:30:22.685131",
+    "last_seen": "2026-07-05T11:30:22.685131",
+    "user_type": "moderator",
+    "is_active": true
+  },
+  "6a46e9a602afb2be7e2b67d7": {
+    "username": "b._.47",
+    "joined_at": "2026-07-05T11:36:22.706926",
+    "last_seen": "2026-07-05T11:36:22.706926",
+    "user_type": "moderator",
     "is_active": true
   }
 }

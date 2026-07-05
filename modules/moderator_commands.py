@@ -572,6 +572,26 @@ class ModeratorCommands:
                 else:
                     return "❌ الصيغة الصحيحة: اعكس @اسم1 @اسم2 (لعكس مستخدمين) أو اعكس @اسم (لعكس معك)"
 
+            elif message.startswith("فوق @"):
+                if not (is_moderator or is_owner):
+                    return f"❌ آسف يا {user.username}، هذا الأمر للمشرفين فقط!"
+                parts = message.split()
+                if len(parts) >= 2 and parts[1].startswith("@"):
+                    target_username = parts[1][1:]
+                    return await self.teleport_user_up(target_username)
+                else:
+                    return "❌ الصيغة الصحيحة: فوق @اسم_المستخدم"
+
+            elif message.startswith("تحت @"):
+                if not (is_moderator or is_owner):
+                    return f"❌ آسف يا {user.username}، هذا الأمر للمشرفين فقط!"
+                parts = message.split()
+                if len(parts) >= 2 and parts[1].startswith("@"):
+                    target_username = parts[1][1:]
+                    return await self.teleport_user_down(target_username)
+                else:
+                    return "❌ الصيغة الصحيحة: تحت @اسم_المستخدم"
+
             elif message.startswith("ايقاف @"):
                 parts = message.split()
                 if len(parts) >= 2 and parts[1].startswith("@"):
@@ -1887,3 +1907,75 @@ class ModeratorCommands:
             return "😉 تم إرسال غمزة!"
         except Exception as e:
             return f"❌ فشل في إرسال الغمزة: {str(e)}"
+
+    async def teleport_user_up(self, target_username: str) -> str:
+        """رفع المستخدم إلى نفس إحداثيات أمر طلعني (السماء)"""
+        try:
+            from highrise import Position
+            clean_username = target_username.replace("@", "").strip()
+
+            room_users = (await self.bot.highrise.get_room_users()).content
+            target_user = None
+            target_position = None
+
+            for u, position in room_users:
+                if u.username.lower() == clean_username.lower():
+                    target_user = u
+                    target_position = position
+                    break
+
+            if not target_user:
+                return f"❌ المستخدم '{clean_username}' غير موجود في الغرفة"
+
+            if not isinstance(target_position, Position):
+                return f"❌ لا يمكن تحديد موقع '{clean_username}'"
+
+            # نفس إحداثيات طلعني - الارتفاع للسماء (y=20)
+            sky_position = Position(
+                x=target_position.x,
+                y=20.0,
+                z=target_position.z
+            )
+
+            await self.bot.highrise.teleport(target_user.id, sky_position)
+            return f"⬆️ تم رفع @{clean_username} للسماء!"
+
+        except Exception as e:
+            print(f"خطأ في أمر فوق: {e}")
+            return f"❌ خطأ في رفع المستخدم: {str(e)}"
+
+    async def teleport_user_down(self, target_username: str) -> str:
+        """إنزال المستخدم إلى نفس إحداثيات أمر نزلني (الأرض)"""
+        try:
+            from highrise import Position
+            clean_username = target_username.replace("@", "").strip()
+
+            room_users = (await self.bot.highrise.get_room_users()).content
+            target_user = None
+            target_position = None
+
+            for u, position in room_users:
+                if u.username.lower() == clean_username.lower():
+                    target_user = u
+                    target_position = position
+                    break
+
+            if not target_user:
+                return f"❌ المستخدم '{clean_username}' غير موجود في الغرفة"
+
+            if not isinstance(target_position, Position):
+                return f"❌ لا يمكن تحديد موقع '{clean_username}'"
+
+            # نفس إحداثيات نزلني - الأرض (y=0)
+            ground_position = Position(
+                x=target_position.x,
+                y=0.0,
+                z=target_position.z
+            )
+
+            await self.bot.highrise.teleport(target_user.id, ground_position)
+            return f"⬇️ تم إنزال @{clean_username} للأرض!"
+
+        except Exception as e:
+            print(f"خطأ في أمر تحت: {e}")
+            return f"❌ خطأ في إنزال المستخدم: {str(e)}"

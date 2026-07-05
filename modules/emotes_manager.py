@@ -105,6 +105,14 @@ class EmotesManager:
         self.special_emotes = {
             500: "sit-idle-cute",
             501: "sit-idle-laidBack",
+            502: "emote-threadexchange-star",
+            503: "dance-griddy",
+            504: "dance-mine",
+            505: "dance-freshprince",
+            506: "dance-swagbounce",
+            507: "dance-shuffle",
+            508: "dance-popularvibe",
+            509: "dance-griddy",
         }
 
         self.load_emotes_data()
