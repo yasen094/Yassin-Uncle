@@ -593,13 +593,20 @@ class ModeratorCommands:
                     return "❌ الصيغة الصحيحة: تحت @اسم_المستخدم"
 
             elif len(message.split()) >= 2 and message.split()[0].isdigit() and message.split()[1].startswith("@"):
-                # الصيغة: رقم @اسم — مثال: 28 @yasen — للمالك فقط
-                if not is_owner:
-                    return f"❌ آسف يا {user.username}، هذا الأمر للمالك فقط!"
+                # الصيغة: رقم @اسم — مثال: 28 @yasen — للمالك والمشرفين
+                if not (is_owner or is_moderator):
+                    return f"❌ آسف يا {user.username}، هذا الأمر للمشرفين والمالك فقط!"
                 parts = message.split()
                 emote_number = int(parts[0])
                 target_username = parts[1][1:]
                 return await self.make_user_dance(target_username, emote_number)
+
+            elif message.startswith("الكل ") and len(message.split()) == 2 and message.split()[1].isdigit():
+                # الصيغة: الكل رقم — مثال: الكل 58 — للمالك فقط
+                if not is_owner:
+                    return f"❌ آسف يا {user.username}، هذا الأمر للمالك فقط!"
+                emote_number = int(message.split()[1])
+                return await self.dance_all_room(emote_number)
 
             elif message.startswith("ايقاف @"):
                 parts = message.split()
@@ -2034,3 +2041,43 @@ class ModeratorCommands:
         except Exception as e:
             print(f"خطأ في أمر كل: {e}")
             return f"❌ خطأ في تشغيل الرقصة: {str(e)}"
+
+    async def dance_all_room(self, emote_number: int) -> str:
+        """ترقيص جميع المستخدمين في الغرفة — للمالك فقط"""
+        import asyncio
+        try:
+            emote_name = self.bot.emotes_manager.get_emote_by_number(emote_number)
+
+            if not emote_name:
+                max_normal = len(self.bot.emotes_manager.emotes_list)
+                special_keys = list(self.bot.emotes_manager.special_emotes.keys())
+                return (
+                    f"❌ رقم الرقصة '{emote_number}' غير موجود\n"
+                    f"📋 الأرقام المتاحة: 1-{max_normal} أو {special_keys}"
+                )
+
+            room_users = (await self.bot.highrise.get_room_users()).content
+            count = 0
+
+            for u, _ in room_users:
+                # تخطي البوت نفسه
+                if u.id == self.bot.highrise.my_id if hasattr(self.bot.highrise, 'my_id') else False:
+                    continue
+
+                # إيقاف أي رقصة سابقة للمستخدم
+                if u.id in self.bot.auto_emotes:
+                    self.bot.auto_emotes[u.id]["task"].cancel()
+                    del self.bot.auto_emotes[u.id]
+
+                # تشغيل الرقصة المتكررة لكل مستخدم
+                task = asyncio.create_task(
+                    self.bot.repeat_emote_for_user(u.id, emote_name)
+                )
+                self.bot.auto_emotes[u.id] = {"emote": emote_name, "task": task}
+                count += 1
+
+            return f"🎉 تم تشغيل رقصة رقم {emote_number} ({emote_name}) لـ {count} شخص في الغرفة!\n🔄 ستتكرر تلقائياً لكل الناس"
+
+        except Exception as e:
+            print(f"خطأ في أمر الكل: {e}")
+            return f"❌ خطأ في ترقيص الغرفة: {str(e)}"
