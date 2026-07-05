@@ -593,9 +593,9 @@ class ModeratorCommands:
                     return "❌ الصيغة الصحيحة: تحت @اسم_المستخدم"
 
             elif len(message.split()) >= 2 and message.split()[0].isdigit() and message.split()[1].startswith("@"):
-                # الصيغة: رقم @اسم — مثال: 28 @yasen — للمالك والمشرفين
-                if not (is_owner or is_moderator):
-                    return f"❌ آسف يا {user.username}، هذا الأمر للمشرفين والمالك فقط!"
+                # الصيغة: رقم @اسم — مثال: 28 @yasen — للمالك فقط
+                if not is_owner:
+                    return f"❌ آسف يا {user.username}، هذا الأمر للمالك فقط!"
                 parts = message.split()
                 emote_number = int(parts[0])
                 target_username = parts[1][1:]

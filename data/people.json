@@ -3878,15 +3878,15 @@
   "65402b9fffc87c0146e3dcb3": {
     "username": "HR_LY",
     "first_visit": "2026-06-26T13:34:20.595954",
-    "last_visit": "2026-07-05T11:59:34.641522",
-    "visit_count": 304,
+    "last_visit": "2026-07-05T12:21:35.080571",
+    "visit_count": 308,
     "user_type": "visitor"
   },
   "65a093ba8b86d5ac39cfdbed": {
     "username": "lopns_",
     "first_visit": "2026-06-26T13:35:21.682973",
-    "last_visit": "2026-07-05T12:06:20.795709",
-    "visit_count": 112,
+    "last_visit": "2026-07-05T12:20:50.074756",
+    "visit_count": 114,
     "user_type": "room_owner"
   },
   "655516c33fd6b143a624da30": {
@@ -4473,8 +4473,8 @@
   "69a9f708f73eea5070f7a671": {
     "username": "4.SO",
     "first_visit": "2026-06-27T15:52:56.370328",
-    "last_visit": "2026-07-05T12:11:07.541674",
-    "visit_count": 136,
+    "last_visit": "2026-07-05T12:19:45.613844",
+    "visit_count": 137,
     "user_type": "moderator"
   },
   "67a0a539eca20e20483c6d97": {
@@ -7518,8 +7518,8 @@
   "671fa277b48eadcc5082d32d": {
     "username": "LIBYA_____",
     "first_visit": "2026-07-01T23:59:19.061573",
-    "last_visit": "2026-07-05T11:44:47.129286",
-    "visit_count": 43,
+    "last_visit": "2026-07-05T12:26:15.143354",
+    "visit_count": 44,
     "user_type": "visitor"
   },
   "69eb9e8452e984365849ae02": {
@@ -9346,6 +9346,34 @@
     "username": "blackrxven",
     "first_visit": "2026-07-05T12:11:04.114997",
     "last_visit": "2026-07-05T12:11:04.114997",
+    "visit_count": 1,
+    "user_type": "visitor"
+  },
+  "674519f5cb0ced540a69516c": {
+    "username": "Maryy80",
+    "first_visit": "2026-07-05T12:24:26.717984",
+    "last_visit": "2026-07-05T12:24:26.717984",
+    "visit_count": 1,
+    "user_type": "visitor"
+  },
+  "63f10fd1da07b021168ca660": {
+    "username": "too1oop",
+    "first_visit": "2026-07-05T12:26:01.105783",
+    "last_visit": "2026-07-05T12:26:01.105783",
+    "visit_count": 1,
+    "user_type": "visitor"
+  },
+  "6a41c61c6b952267a4d17f04": {
+    "username": "XP._6",
+    "first_visit": "2026-07-05T12:27:49.099588",
+    "last_visit": "2026-07-05T12:27:49.099588",
+    "visit_count": 1,
+    "user_type": "visitor"
+  },
+  "612881c29cf26e9369f1ae48": {
+    "username": "Sh0RT",
+    "first_visit": "2026-07-05T12:28:28.106196",
+    "last_visit": "2026-07-05T12:28:28.106196",
     "visit_count": 1,
     "user_type": "visitor"
   }

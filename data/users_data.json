@@ -16,14 +16,14 @@
   "65a093ba8b86d5ac39cfdbed": {
     "username": "lopns_",
     "joined_at": "2026-07-05T09:12:05.628063",
-    "last_seen": "2026-07-05T12:06:20.795709",
+    "last_seen": "2026-07-05T12:20:50.074756",
     "user_type": "room_owner",
     "is_active": true
   },
   "65402b9fffc87c0146e3dcb3": {
     "username": "HR_LY",
     "joined_at": "2026-07-05T09:23:03.162761",
-    "last_seen": "2026-07-05T11:59:34.641522",
+    "last_seen": "2026-07-05T12:21:35.080571",
     "user_type": "bot_developer",
     "is_active": true
   },
@@ -37,7 +37,7 @@
   "69a9f708f73eea5070f7a671": {
     "username": "4.SO",
     "joined_at": "2026-07-05T11:25:29.140113",
-    "last_seen": "2026-07-05T12:11:07.541674",
+    "last_seen": "2026-07-05T12:19:45.613844",
     "user_type": "moderator",
     "is_active": true
   },
@@ -72,7 +72,7 @@
   "671fa277b48eadcc5082d32d": {
     "username": "LIBYA_____",
     "joined_at": "2026-07-05T11:44:47.129286",
-    "last_seen": "2026-07-05T11:44:47.129286",
+    "last_seen": "2026-07-05T12:26:15.143354",
     "user_type": "visitor",
     "is_active": true
   },
@@ -87,6 +87,34 @@
     "username": "blackrxven",
     "joined_at": "2026-07-05T12:11:04.114997",
     "last_seen": "2026-07-05T12:11:04.114997",
+    "user_type": "visitor",
+    "is_active": true
+  },
+  "674519f5cb0ced540a69516c": {
+    "username": "Maryy80",
+    "joined_at": "2026-07-05T12:24:26.717984",
+    "last_seen": "2026-07-05T12:24:26.717984",
+    "user_type": "visitor",
+    "is_active": true
+  },
+  "63f10fd1da07b021168ca660": {
+    "username": "too1oop",
+    "joined_at": "2026-07-05T12:26:01.105783",
+    "last_seen": "2026-07-05T12:26:01.105783",
+    "user_type": "visitor",
+    "is_active": true
+  },
+  "6a41c61c6b952267a4d17f04": {
+    "username": "XP._6",
+    "joined_at": "2026-07-05T12:27:49.099588",
+    "last_seen": "2026-07-05T12:27:49.099588",
+    "user_type": "visitor",
+    "is_active": true
+  },
+  "612881c29cf26e9369f1ae48": {
+    "username": "Sh0RT",
+    "joined_at": "2026-07-05T12:28:28.106196",
+    "last_seen": "2026-07-05T12:28:28.106196",
     "user_type": "visitor",
     "is_active": true
   }
