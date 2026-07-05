@@ -593,9 +593,9 @@ class ModeratorCommands:
                     return "❌ الصيغة الصحيحة: تحت @اسم_المستخدم"
 
             elif len(message.split()) >= 2 and message.split()[0].isdigit() and message.split()[1].startswith("@"):
-                # الصيغة الجديدة: رقم @اسم — مثال: 28 @yasen
-                if not (is_moderator or is_owner):
-                    return f"❌ آسف يا {user.username}، هذا الأمر للمشرفين والمالك فقط!"
+                # الصيغة: رقم @اسم — مثال: 28 @yasen — للمالك فقط
+                if not is_owner:
+                    return f"❌ آسف يا {user.username}، هذا الأمر للمالك فقط!"
                 parts = message.split()
                 emote_number = int(parts[0])
                 target_username = parts[1][1:]
@@ -1990,7 +1990,8 @@ class ModeratorCommands:
             return f"❌ خطأ في إنزال المستخدم: {str(e)}"
 
     async def make_user_dance(self, target_username: str, emote_number: int) -> str:
-        """إجبار مستخدم على تنفيذ رقصة بالرقم — للمشرفين والمالك فقط"""
+        """إجبار مستخدم على تنفيذ رقصة متكررة بالرقم — للمالك فقط"""
+        import asyncio
         try:
             clean_username = target_username.replace("@", "").strip()
 
@@ -2017,9 +2018,18 @@ class ModeratorCommands:
                     f"📋 الأرقام المتاحة: 1-{max_normal} أو {special_keys}"
                 )
 
-            # إرسال الرقصة للمستخدم
-            await self.bot.highrise.send_emote(emote_name, target_user.id)
-            return f"💃 تم تشغيل رقصة رقم {emote_number} ({emote_name}) لـ @{clean_username}"
+            # إيقاف أي رقصة تلقائية سابقة للمستخدم
+            if target_user.id in self.bot.auto_emotes:
+                self.bot.auto_emotes[target_user.id]["task"].cancel()
+                del self.bot.auto_emotes[target_user.id]
+
+            # بدء الرقصة وتكرارها تلقائياً
+            task = asyncio.create_task(
+                self.bot.repeat_emote_for_user(target_user.id, emote_name)
+            )
+            self.bot.auto_emotes[target_user.id] = {"emote": emote_name, "task": task}
+
+            return f"💃 تم تشغيل رقصة رقم {emote_number} ({emote_name}) لـ @{clean_username}\n🔄 ستتكرر تلقائياً — اكتب 'ايقاف @{clean_username}' لإيقافها"
 
         except Exception as e:
             print(f"خطأ في أمر كل: {e}")

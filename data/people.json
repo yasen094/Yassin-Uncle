@@ -4473,8 +4473,8 @@
   "69a9f708f73eea5070f7a671": {
     "username": "4.SO",
     "first_visit": "2026-06-27T15:52:56.370328",
-    "last_visit": "2026-07-05T11:27:38.629112",
-    "visit_count": 135,
+    "last_visit": "2026-07-05T12:11:07.541674",
+    "visit_count": 136,
     "user_type": "moderator"
   },
   "67a0a539eca20e20483c6d97": {
@@ -7728,8 +7728,8 @@
   "6a45961aec48379f05591a4e": {
     "username": "K.A.7.A",
     "first_visit": "2026-07-02T10:55:11.909714",
-    "last_visit": "2026-07-05T11:29:39.611049",
-    "visit_count": 51,
+    "last_visit": "2026-07-05T12:10:52.222017",
+    "visit_count": 52,
     "user_type": "visitor"
   },
   "6a241f90b41a79e45d18fe01": {
@@ -9332,6 +9332,20 @@
     "username": "sh_______14",
     "first_visit": "2026-07-05T04:32:30.107828",
     "last_visit": "2026-07-05T04:32:30.107828",
+    "visit_count": 1,
+    "user_type": "visitor"
+  },
+  "674afd4b04d83287e20f0f09": {
+    "username": "Haunting_Dreamz",
+    "first_visit": "2026-07-05T12:10:14.605595",
+    "last_visit": "2026-07-05T12:10:14.605595",
+    "visit_count": 1,
+    "user_type": "visitor"
+  },
+  "6724b25b18de3ab0a606be8f": {
+    "username": "blackrxven",
+    "first_visit": "2026-07-05T12:11:04.114997",
+    "last_visit": "2026-07-05T12:11:04.114997",
     "visit_count": 1,
     "user_type": "visitor"
   }
