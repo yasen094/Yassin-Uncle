@@ -1,1 +1,30 @@
-{}
+{
+  "671fa277b48eadcc5082d32d": {
+    "username": "LIBYA_____",
+    "joined_at": "2026-07-05T13:46:23.070950",
+    "last_seen": "2026-07-05T13:46:44.888395",
+    "user_type": "moderator",
+    "is_active": true
+  },
+  "6a46e9a602afb2be7e2b67d7": {
+    "username": "b._.47",
+    "joined_at": "2026-07-05T13:47:21.826890",
+    "last_seen": "2026-07-05T13:47:21.826890",
+    "user_type": "moderator",
+    "is_active": true
+  },
+  "647cd0518ebaa8a67d6be6ee": {
+    "username": "emoji_dinaa",
+    "joined_at": "2026-07-05T13:52:26.113993",
+    "last_seen": "2026-07-05T13:52:26.113993",
+    "user_type": "moderator",
+    "is_active": true
+  },
+  "6a4a612f744d91cd09dfabb2": {
+    "username": "TogaPublicized",
+    "joined_at": "2026-07-05T13:54:22.673708",
+    "last_seen": "2026-07-05T13:54:22.673708",
+    "user_type": "visitor",
+    "is_active": true
+  }
+}
