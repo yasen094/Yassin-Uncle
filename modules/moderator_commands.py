@@ -592,20 +592,14 @@ class ModeratorCommands:
                 else:
                     return "❌ الصيغة الصحيحة: تحت @اسم_المستخدم"
 
-            elif message.startswith("كل @"):
+            elif len(message.split()) >= 2 and message.split()[0].isdigit() and message.split()[1].startswith("@"):
+                # الصيغة الجديدة: رقم @اسم — مثال: 28 @yasen
                 if not (is_moderator or is_owner):
                     return f"❌ آسف يا {user.username}، هذا الأمر للمشرفين والمالك فقط!"
                 parts = message.split()
-                # الصيغة: كل @اسم رقم
-                if len(parts) >= 3 and parts[1].startswith("@"):
-                    target_username = parts[1][1:]
-                    try:
-                        emote_number = int(parts[2])
-                    except ValueError:
-                        return "❌ يرجى كتابة رقم صحيح — مثال: كل @اسم 503"
-                    return await self.make_user_dance(target_username, emote_number)
-                else:
-                    return "❌ الصيغة الصحيحة: كل @اسم_المستخدم رقم_الرقصة\n💡 مثال: كل @yasen 503"
+                emote_number = int(parts[0])
+                target_username = parts[1][1:]
+                return await self.make_user_dance(target_username, emote_number)
 
             elif message.startswith("ايقاف @"):
                 parts = message.split()
