@@ -592,6 +592,21 @@ class ModeratorCommands:
                 else:
                     return "❌ الصيغة الصحيحة: تحت @اسم_المستخدم"
 
+            elif message.startswith("كل @"):
+                if not (is_moderator or is_owner):
+                    return f"❌ آسف يا {user.username}، هذا الأمر للمشرفين والمالك فقط!"
+                parts = message.split()
+                # الصيغة: كل @اسم رقم
+                if len(parts) >= 3 and parts[1].startswith("@"):
+                    target_username = parts[1][1:]
+                    try:
+                        emote_number = int(parts[2])
+                    except ValueError:
+                        return "❌ يرجى كتابة رقم صحيح — مثال: كل @اسم 503"
+                    return await self.make_user_dance(target_username, emote_number)
+                else:
+                    return "❌ الصيغة الصحيحة: كل @اسم_المستخدم رقم_الرقصة\n💡 مثال: كل @yasen 503"
+
             elif message.startswith("ايقاف @"):
                 parts = message.split()
                 if len(parts) >= 2 and parts[1].startswith("@"):
@@ -1979,3 +1994,39 @@ class ModeratorCommands:
         except Exception as e:
             print(f"خطأ في أمر تحت: {e}")
             return f"❌ خطأ في إنزال المستخدم: {str(e)}"
+
+    async def make_user_dance(self, target_username: str, emote_number: int) -> str:
+        """إجبار مستخدم على تنفيذ رقصة بالرقم — للمشرفين والمالك فقط"""
+        try:
+            clean_username = target_username.replace("@", "").strip()
+
+            # البحث عن المستخدم في الغرفة
+            room_users = (await self.bot.highrise.get_room_users()).content
+            target_user = None
+
+            for u, _ in room_users:
+                if u.username.lower() == clean_username.lower():
+                    target_user = u
+                    break
+
+            if not target_user:
+                return f"❌ المستخدم '{clean_username}' غير موجود في الغرفة"
+
+            # الحصول على اسم الرقصة من مدير الرقصات
+            emote_name = self.bot.emotes_manager.get_emote_by_number(emote_number)
+
+            if not emote_name:
+                max_normal = len(self.bot.emotes_manager.emotes_list)
+                special_keys = list(self.bot.emotes_manager.special_emotes.keys())
+                return (
+                    f"❌ رقم الرقصة '{emote_number}' غير موجود\n"
+                    f"📋 الأرقام المتاحة: 1-{max_normal} أو {special_keys}"
+                )
+
+            # إرسال الرقصة للمستخدم
+            await self.bot.highrise.send_emote(emote_name, target_user.id)
+            return f"💃 تم تشغيل رقصة رقم {emote_number} ({emote_name}) لـ @{clean_username}"
+
+        except Exception as e:
+            print(f"خطأ في أمر كل: {e}")
+            return f"❌ خطأ في تشغيل الرقصة: {str(e)}"

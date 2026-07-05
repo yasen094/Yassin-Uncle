@@ -68,5 +68,12 @@
     "last_seen": "2026-07-05T11:36:22.706926",
     "user_type": "moderator",
     "is_active": true
+  },
+  "671fa277b48eadcc5082d32d": {
+    "username": "LIBYA_____",
+    "joined_at": "2026-07-05T11:44:47.129286",
+    "last_seen": "2026-07-05T11:44:47.129286",
+    "user_type": "visitor",
+    "is_active": true
   }
 }
