@@ -2671,65 +2671,53 @@ class RunBot():
     bot_instance = self.definitions[0].bot
 
   def run_loop(self) -> None:
-    consecutive_errors = 0
-    max_consecutive_errors = 10
+    attempt = 0
 
     # فحص متغيرات البيئة المهمة
     port_env = os.environ.get('PORT', 'غير محدد')
     print(f"🌐 متغير البيئة PORT: {port_env}")
-    
-    while consecutive_errors < max_consecutive_errors:
+
+    # حلقة لا تنتهي — البوت يعيد الاتصال دائماً مهما حدث
+    while True:
+      attempt += 1
       try:
-        # كتابة حالة المحاولة
         with open('bot_status.txt', 'w', encoding='utf-8') as f:
           f.write(f"ATTEMPTING_CONNECTION:{time.time()}\n")
           f.write(f"ROOM_ID:{self.room_id}\n")
           f.write(f"TOKEN_LENGTH:{len(self.bot_token) if self.bot_token else 0}\n")
-          
-        print(f"🔄 محاولة الاتصال بـ Highrise... (المحاولة {consecutive_errors + 1})")
+
+        print(f"🔄 محاولة الاتصال بـ Highrise... (المحاولة {attempt})")
         print(f"🏠 الغرفة المستهدفة: {self.room_id}")
         arun(main(self.definitions))
-        consecutive_errors = 0  # إعادة تعيين العداد عند النجاح
+
+        # الاتصال انتهى بشكل طبيعي (مثلاً الغرفة فارغة أو قطع السيرفر)
+        print("⚠️ انقطع الاتصال — إعادة الاتصال خلال 10 ثوانِ...")
+        with open('bot_status.txt', 'w', encoding='utf-8') as f:
+          f.write(f"DISCONNECTED:{time.time()}\n")
+          f.write("REASON:NORMAL_DISCONNECT\n")
+        time.sleep(10)
 
       except Exception as e:
-        consecutive_errors += 1
         error_str = str(e).lower()
-        
-        # كتابة حالة الخطأ
+
         with open('bot_status.txt', 'w', encoding='utf-8') as f:
           f.write(f"ERROR:{time.time()}\n")
           f.write(f"ERROR_MSG:{str(e)}\n")
-          f.write(f"ATTEMPT:{consecutive_errors}\n")
+          f.write(f"ATTEMPT:{attempt}\n")
 
-        # معالجة خاصة لأخطاء الاتصال والـ Multilogin
-        if "transport" in error_str or "connection" in error_str or "multilogin" in error_str:
-          print(f"🔄 مشكلة اتصال ({consecutive_errors}/{max_consecutive_errors}): {e}")
-
-          # في حالة Multilogin، انتظار أطول
-          if "multilogin" in error_str:
-            sleep_time = min(60 + (consecutive_errors * 30), 300)  # انتظار أطول للـ Multilogin
-            print(f"⚠️ خطأ Multilogin - انتظار {sleep_time} ثانية لحل التضارب...")
-          else:
-            sleep_time = min(30 + (consecutive_errors * 10), 120)
-            print(f"⏳ إعادة المحاولة خلال {sleep_time} ثانية...")
-
-          time.sleep(sleep_time)
+        if "multilogin" in error_str:
+          sleep_time = 90
+          print(f"⚠️ خطأ Multilogin - انتظار {sleep_time} ثانية (يوجد نسخة أخرى تعمل)...")
+        elif "transport" in error_str or "connection" in error_str:
+          sleep_time = 15
+          print(f"🔄 مشكلة اتصال - إعادة المحاولة خلال {sleep_time} ثانية...")
         else:
-          # Print the full traceback for other exceptions
           import traceback
-          print("Caught an exception:")
           traceback.print_exc()
-          print(f"إعادة المحاولة خلال 10 ثوانِ... (محاولة {consecutive_errors})")
-          time.sleep(10)
-        continue
+          sleep_time = 10
+          print(f"❌ خطأ غير متوقع - إعادة المحاولة خلال {sleep_time} ثانية...")
 
-    print("❌ تم الوصول للحد الأقصى من الأخطاء المتتالية. إيقاف البوت.")
-    print("💡 يرجى التحقق من حالة الشبكة وإعادة تشغيل البوت يدوياً.")
-    
-    # كتابة حالة الإيقاف النهائي
-    with open('bot_status.txt', 'w', encoding='utf-8') as f:
-      f.write(f"STOPPED:{time.time()}\n")
-      f.write("REASON:MAX_ERRORS_REACHED\n")
+        time.sleep(sleep_time)
 
 
 if __name__ == "__main__":

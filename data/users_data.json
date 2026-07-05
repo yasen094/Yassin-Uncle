@@ -2,7 +2,7 @@
   "671fa277b48eadcc5082d32d": {
     "username": "LIBYA_____",
     "joined_at": "2026-07-05T13:46:23.070950",
-    "last_seen": "2026-07-05T13:46:44.888395",
+    "last_seen": "2026-07-05T13:59:05.599122",
     "user_type": "moderator",
     "is_active": true
   },
@@ -24,6 +24,20 @@
     "username": "TogaPublicized",
     "joined_at": "2026-07-05T13:54:22.673708",
     "last_seen": "2026-07-05T13:54:22.673708",
+    "user_type": "visitor",
+    "is_active": true
+  },
+  "6a4664811924a2045908f66a": {
+    "username": "DwindleSavanna_with_me_N",
+    "joined_at": "2026-07-05T14:00:44.092545",
+    "last_seen": "2026-07-05T14:00:44.092545",
+    "user_type": "visitor",
+    "is_active": true
+  },
+  "6a4a629d7d30d9ece1deea1e": {
+    "username": "BreakfastTricky",
+    "joined_at": "2026-07-05T14:01:18.118073",
+    "last_seen": "2026-07-05T14:01:18.118073",
     "user_type": "visitor",
     "is_active": true
   }

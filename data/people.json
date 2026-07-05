@@ -7518,8 +7518,8 @@
   "671fa277b48eadcc5082d32d": {
     "username": "LIBYA_____",
     "first_visit": "2026-07-01T23:59:19.061573",
-    "last_visit": "2026-07-05T13:46:44.888395",
-    "visit_count": 51,
+    "last_visit": "2026-07-05T13:59:05.599122",
+    "visit_count": 52,
     "user_type": "moderator"
   },
   "69eb9e8452e984365849ae02": {
@@ -8043,8 +8043,8 @@
   "6a4664811924a2045908f66a": {
     "username": "DwindleSavanna_with_me_N",
     "first_visit": "2026-07-02T19:43:09.363330",
-    "last_visit": "2026-07-04T14:56:17.820633",
-    "visit_count": 2,
+    "last_visit": "2026-07-05T14:00:44.092545",
+    "visit_count": 3,
     "user_type": "visitor"
   },
   "627ed76b5438eb02e75c9d8a": {
@@ -9395,6 +9395,13 @@
     "username": "TogaPublicized",
     "first_visit": "2026-07-05T13:54:22.673708",
     "last_visit": "2026-07-05T13:54:22.673708",
+    "visit_count": 1,
+    "user_type": "visitor"
+  },
+  "6a4a629d7d30d9ece1deea1e": {
+    "username": "BreakfastTricky",
+    "first_visit": "2026-07-05T14:01:18.118073",
+    "last_visit": "2026-07-05T14:01:18.118073",
     "visit_count": 1,
     "user_type": "visitor"
   }
