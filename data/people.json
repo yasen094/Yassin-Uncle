@@ -1509,10 +1509,10 @@
     "user_type": "visitor"
   },
   "679850666d53fbbd21854dd0": {
-    "username": "Saudi_Arabia_1",
+    "username": "I_hate_you_._",
     "first_visit": "2025-06-30T16:19:31.382370",
-    "last_visit": "2025-06-30T16:19:31.382370",
-    "visit_count": 1,
+    "last_visit": "2026-07-05T13:19:49.477742",
+    "visit_count": 4,
     "user_type": "visitor"
   },
   "68604848d96bf0f9d1cea169": {
@@ -3878,8 +3878,8 @@
   "65402b9fffc87c0146e3dcb3": {
     "username": "HR_LY",
     "first_visit": "2026-06-26T13:34:20.595954",
-    "last_visit": "2026-07-05T12:21:35.080571",
-    "visit_count": 308,
+    "last_visit": "2026-07-05T12:53:26.400151",
+    "visit_count": 312,
     "user_type": "visitor"
   },
   "65a093ba8b86d5ac39cfdbed": {
@@ -4473,8 +4473,8 @@
   "69a9f708f73eea5070f7a671": {
     "username": "4.SO",
     "first_visit": "2026-06-27T15:52:56.370328",
-    "last_visit": "2026-07-05T12:19:45.613844",
-    "visit_count": 137,
+    "last_visit": "2026-07-05T13:09:02.512297",
+    "visit_count": 139,
     "user_type": "moderator"
   },
   "67a0a539eca20e20483c6d97": {
@@ -7182,8 +7182,8 @@
   "6738178e246992071b03b53f": {
     "username": "Zo_z_",
     "first_visit": "2026-07-01T14:40:47.160339",
-    "last_visit": "2026-07-04T13:41:19.106793",
-    "visit_count": 16,
+    "last_visit": "2026-07-05T13:23:59.473825",
+    "visit_count": 17,
     "user_type": "visitor"
   },
   "626dccc44d827aaa0550c086": {
@@ -7518,9 +7518,9 @@
   "671fa277b48eadcc5082d32d": {
     "username": "LIBYA_____",
     "first_visit": "2026-07-01T23:59:19.061573",
-    "last_visit": "2026-07-05T12:26:15.143354",
-    "visit_count": 44,
-    "user_type": "visitor"
+    "last_visit": "2026-07-05T12:50:16.026870",
+    "visit_count": 45,
+    "user_type": "moderator"
   },
   "69eb9e8452e984365849ae02": {
     "username": "Gabr2002",
@@ -8365,8 +8365,8 @@
   "6a46e9a602afb2be7e2b67d7": {
     "username": "b._.47",
     "first_visit": "2026-07-03T09:53:03.653744",
-    "last_visit": "2026-07-05T11:36:22.706926",
-    "visit_count": 45,
+    "last_visit": "2026-07-05T13:20:31.720813",
+    "visit_count": 46,
     "user_type": "moderator"
   },
   "6649dc5e676dc17990e4fb19": {
@@ -9374,6 +9374,20 @@
     "username": "Sh0RT",
     "first_visit": "2026-07-05T12:28:28.106196",
     "last_visit": "2026-07-05T12:28:28.106196",
+    "visit_count": 1,
+    "user_type": "visitor"
+  },
+  "6a20676639c5897fa20a0a18": {
+    "username": "_The_strange",
+    "first_visit": "2026-07-05T12:32:13.471955",
+    "last_visit": "2026-07-05T12:32:13.471955",
+    "visit_count": 1,
+    "user_type": "visitor"
+  },
+  "6a4a4cf26918594d51d2b9e2": {
+    "username": "amai60",
+    "first_visit": "2026-07-05T12:32:46.385052",
+    "last_visit": "2026-07-05T12:32:46.385052",
     "visit_count": 1,
     "user_type": "visitor"
   }
