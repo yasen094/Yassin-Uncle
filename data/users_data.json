@@ -1,0 +1,37 @@
+{
+  "67ec60ad7c40455d7487ae16": {
+    "username": "HR_LY10",
+    "joined_at": "2026-07-04T23:44:50.119489",
+    "last_seen": "2026-07-05T01:06:37.273704",
+    "user_type": "moderator_designer",
+    "is_active": true
+  },
+  "666a2de829685ce6aeb6773d": {
+    "username": "hr_ly3_bot",
+    "joined_at": "2026-07-05T01:05:02.543212",
+    "last_seen": "2026-07-05T01:05:02.543212",
+    "user_type": "moderator_designer",
+    "is_active": true
+  },
+  "65a093ba8b86d5ac39cfdbed": {
+    "username": "lopns_",
+    "joined_at": "2026-07-05T09:12:05.628063",
+    "last_seen": "2026-07-05T09:38:47.617178",
+    "user_type": "room_owner",
+    "is_active": true
+  },
+  "65402b9fffc87c0146e3dcb3": {
+    "username": "HR_LY",
+    "joined_at": "2026-07-05T09:23:03.162761",
+    "last_seen": "2026-07-05T10:20:17.598510",
+    "user_type": "bot_developer",
+    "is_active": true
+  },
+  "62eeae7b0d90010edc127eaf": {
+    "username": "M_M_Z",
+    "joined_at": "2026-07-05T10:24:35.652207",
+    "last_seen": "2026-07-05T10:24:35.652207",
+    "user_type": "visitor",
+    "is_active": true
+  }
+}
