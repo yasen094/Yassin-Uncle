@@ -593,9 +593,9 @@ class ModeratorCommands:
                     return "❌ الصيغة الصحيحة: تحت @اسم_المستخدم"
 
             elif len(message.split()) >= 2 and message.split()[0].isdigit() and message.split()[1].startswith("@"):
-                # الصيغة: رقم @اسم — مثال: 28 @yasen — للمالك فقط
-                if not is_owner:
-                    return f"❌ آسف يا {user.username}، هذا الأمر للمالك فقط!"
+                # الصيغة: رقم @اسم — مثال: 28 @yasen — للمالك والمشرفين
+                if not (is_owner or is_moderator):
+                    return f"❌ آسف يا {user.username}، هذا الأمر للمشرفين والمالك فقط!"
                 parts = message.split()
                 emote_number = int(parts[0])
                 target_username = parts[1][1:]
@@ -607,6 +607,12 @@ class ModeratorCommands:
                     return f"❌ آسف يا {user.username}، هذا الأمر للمالك فقط!"
                 emote_number = int(message.split()[1])
                 return await self.dance_all_room(emote_number)
+
+            elif message.strip() == "وقف الكل":
+                # إيقاف رقص جميع المستخدمين — للمالك فقط
+                if not is_owner:
+                    return f"❌ آسف يا {user.username}، هذا الأمر للمالك فقط!"
+                return await self.stop_all_room_dance()
 
             elif message.startswith("ايقاف @"):
                 parts = message.split()
@@ -2081,3 +2087,19 @@ class ModeratorCommands:
         except Exception as e:
             print(f"خطأ في أمر الكل: {e}")
             return f"❌ خطأ في ترقيص الغرفة: {str(e)}"
+
+    async def stop_all_room_dance(self) -> str:
+        """إيقاف رقص جميع المستخدمين في الغرفة — للمالك فقط"""
+        try:
+            count = len(self.bot.auto_emotes)
+            for user_id in list(self.bot.auto_emotes.keys()):
+                self.bot.auto_emotes[user_id]["task"].cancel()
+                del self.bot.auto_emotes[user_id]
+
+            if count == 0:
+                return "ℹ️ لا يوجد أحد يرقص حالياً"
+            return f"⏹️ تم إيقاف الرقص لـ {count} شخص في الغرفة"
+
+        except Exception as e:
+            print(f"خطأ في أمر وقف الكل: {e}")
+            return f"❌ خطأ في إيقاف الرقص: {str(e)}"
