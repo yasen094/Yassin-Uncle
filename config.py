@@ -25,7 +25,7 @@ BOT_CONFIG = {
 
 # معلومات الغرفة
 ROOM_CONFIG = {
-    "room_id": "6a3bcbc516d6ea320bb39984",  # معرف الغرفة
+    "room_id": "65f5dc50e3a877ee99789a7a",  # معرف الغرفة
     "room_name": "EDX Room",  # اسم الغرفة (اختياري)
     "room_type": "public",  # نوع الغرفة
     "max_users": 50,  # أقصى عدد مستخدمين (اختياري)

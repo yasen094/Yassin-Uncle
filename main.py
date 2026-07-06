@@ -1662,8 +1662,8 @@ class MyBot(BaseBot):
                 else:
                     await self.highrise.chat(f"❌ المستخدم {target_username} غير موجود في الغرفة")
 
-            elif message.startswith("ملكة ") and self.user_manager.check_permissions_advanced(user, "owner"):
-                # تعيين ملكة الغرفة
+            elif message.startswith("ملكة") and self.user_manager.check_permissions_advanced(user, "owner"):
+                # تعيين ملكة ملكة
                 target_username = message[5:].strip()
 
                 # البحث عن المستخدم
@@ -1686,7 +1686,7 @@ class MyBot(BaseBot):
                 await self.highrise.chat("🤴 تم إلغاء ملك الغرفة")
 
             elif message == "إلغاء_الملكة" and self.user_manager.check_permissions_advanced(user, "owner"):
-                # إلغاء ملكة الغرفة
+                # إلغاء ملكة em_id}
                 self.user_manager.remove_room_queen()
                 await self.highrise.chat("👸 تم إلغاء ملكة الغرفة")
 
